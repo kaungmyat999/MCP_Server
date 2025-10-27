@@ -1,0 +1,16 @@
+version: '3'
+services:
+  python-mcp:
+    build:
+      context: .
+      dockerfile: ./MCP_Servers/Dockerfile
+    ports:
+      - "8081:8081"
+    restart: unless-stopped 
+  golang-mcp:
+    build:
+      context: ./MCP_Servers/Golang
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
